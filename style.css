@@ -248,8 +248,8 @@ input {
  *   = section_width / 3 × 7/8  ✓ (exact match)
  */
 .hero-section {
-  width: 90%;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 /* ── Banner container: same outer dimensions as old 3-col grid ── */
