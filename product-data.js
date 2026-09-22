@@ -221,6 +221,28 @@ var PRODUCT_DETAIL_DATA = (function () {
     return REVIEW_COUNTS[id] || Math.floor(Math.random() * 180 + 12);
   }
 
+  /* ----------------------------------------------------------
+     SIZE RUNS BY CATEGORY
+     Apparel categories get a standard size run; categories that
+     aren't sized (furniture, bedding, rugs, jewelry, bags) get
+     none, matching how the real PDP only shows a size picker
+     for clothing.
+  ---------------------------------------------------------- */
+  var SIZE_RUNS = {
+    sweaters:  ['XS', 'S', 'M', 'L', 'XL'],
+    tops:      ['XS', 'S', 'M', 'L', 'XL'],
+    dresses:   ['XS', 'S', 'M', 'L', 'XL'],
+    cashmere:  ['XS', 'S', 'M', 'L', 'XL'],
+    outerwear: ['XS', 'S', 'M', 'L', 'XL'],
+    pants:     ['XS', 'S', 'M', 'L', 'XL'],
+    skirts:    ['XS', 'S', 'M', 'L', 'XL'],
+    men:       ['S', 'M', 'L', 'XL', 'XXL'],
+    shoes:     ['6', '7', '8', '9', '10', '11']
+  };
+  function getSizes(cat) {
+    return SIZE_RUNS[cat] || null;
+  }
+
 
 
   /* ----------------------------------------------------------
@@ -697,6 +719,7 @@ var PRODUCT_DETAIL_DATA = (function () {
         originalPrice:  origPrice,
         savings:        savings,
         reviewCount:    reviewCnt,
+        sizes:          getSizes(cat),
         colorNames:     (raw.colors || []).map(getColorName),
         images:         productImages,
         gallery:        productImages,

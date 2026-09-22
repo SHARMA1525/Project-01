@@ -294,6 +294,46 @@
   }
 
   /* ----------------------------------------------------------
+     5B. SIZE SELECTION (apparel categories only)
+  ---------------------------------------------------------- */
+  function renderSizes(product) {
+    var block      = document.getElementById('pdpSizeBlock');
+    var optionsWrap = document.getElementById('pdpSizeOptions');
+    var selectedEl  = document.getElementById('pdpSizeSelected');
+    if (!block || !optionsWrap) return;
+
+    var sizes = product.sizes;
+    if (!sizes || sizes.length === 0) {
+      block.style.display = 'none';
+      return;
+    }
+
+    block.style.display = '';
+
+    // Default to a middle size, mirroring the reference PDP's default selection.
+    var defaultIdx = Math.min(1, sizes.length - 1);
+    if (selectedEl) selectedEl.textContent = sizes[defaultIdx];
+
+    optionsWrap.innerHTML = sizes.map(function (size, idx) {
+      var activeClass = idx === defaultIdx ? ' is-active' : '';
+      return '<button class="pdp-size-btn' + activeClass + '" data-size="' + size + '"'
+        + ' aria-pressed="' + (idx === defaultIdx) + '">' + size + '</button>';
+    }).join('');
+
+    optionsWrap.querySelectorAll('.pdp-size-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        optionsWrap.querySelectorAll('.pdp-size-btn').forEach(function (b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+        if (selectedEl) selectedEl.textContent = btn.getAttribute('data-size');
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------
      6. ACCORDIONS
   ---------------------------------------------------------- */
   function setupAccordions(product) {
@@ -380,24 +420,41 @@
   ---------------------------------------------------------- */
   function setupAddToBag(product) {
     var addBtn    = document.getElementById('pdpAddBtn');
+    var cartBtn   = document.getElementById('pdpCartBtn');
     var cartCount = document.getElementById('pdpCartCount');
     if (!addBtn) return;
 
-    // Load initial cart count from localStorage
-    var count = parseInt(localStorage.getItem('quince_cart_count') || '0', 10);
-    if (cartCount && count > 0) {
-      cartCount.textContent = count;
-      cartCount.style.display = 'flex';
-    }
-
-    addBtn.addEventListener('click', function () {
-      count += 1;
-      localStorage.setItem('quince_cart_count', count);
-
-      if (cartCount) {
+    function refreshBadge() {
+      if (!cartCount) return;
+      var count = (typeof QuinceCart !== 'undefined') ? QuinceCart.getCount() : 0;
+      if (count > 0) {
         cartCount.textContent = count;
         cartCount.style.display = 'flex';
+      } else {
+        cartCount.style.display = 'none';
       }
+    }
+
+    refreshBadge();
+    window.addEventListener('quince-cart-updated', refreshBadge);
+
+    addBtn.addEventListener('click', function () {
+      var colorNameEl = document.getElementById('pdpColorName');
+      var sizeNameEl  = document.getElementById('pdpSizeSelected');
+      var mainImg     = document.getElementById('pdpMainImage');
+
+      var variantParts = [];
+      if (colorNameEl && colorNameEl.textContent) variantParts.push(colorNameEl.textContent);
+      if (sizeNameEl && sizeNameEl.textContent) variantParts.push('Size ' + sizeNameEl.textContent);
+
+      QuinceCart.addItem({
+        id:      product.id,
+        name:    product.name,
+        variant: variantParts.join(' / '),
+        price:   product.price,
+        image:   mainImg ? mainImg.src : ((product.images && product.images[0]) || product.img),
+        qty:     1
+      });
 
       var originalText = addBtn.textContent;
       addBtn.textContent = 'ADDED TO BAG ✓';
@@ -407,7 +464,17 @@
         addBtn.textContent = originalText;
         addBtn.classList.remove('is-added');
       }, 1600);
+
+      if (typeof QuinceCartDrawer !== 'undefined') {
+        QuinceCartDrawer.open();
+      }
     });
+
+    if (cartBtn) {
+      cartBtn.addEventListener('click', function () {
+        if (typeof QuinceCartDrawer !== 'undefined') QuinceCartDrawer.open();
+      });
+    }
   }
 
   /* ----------------------------------------------------------
@@ -498,6 +565,9 @@
 
     // Colors
     renderColors(product);
+
+    // Sizes
+    renderSizes(product);
 
     // Accordions
     setupAccordions(product);

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quince — Checkout">
+  <title>Quince | Checkout</title>
+  <link rel="stylesheet" href="checkout.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="co-announcement" role="banner">
+    <p>Free shipping &amp; easy returns for 365 days.</p>
+  </div>
+
+  <div class="co-layout">
+
+    <!-- ======================= LEFT: FORM ======================= -->
+    <div class="co-left">
+      <div class="co-left-inner">
+
+        <a href="index.html" class="co-logo" aria-label="Quince Home">Quince</a>
+
+        <div class="co-timer" id="coTimer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Hurry! Your order is reserved for <strong id="coTimerValue">10:00</strong> minutes</span>
+        </div>
+
+        <p class="co-section-label co-center">Express Checkout</p>
+        <button type="button" class="co-paypal-btn" id="coPaypalBtn">
+          <span class="co-paypal-pay">Pay</span><span class="co-paypal-pal">Pal</span>
+        </button>
+
+        <div class="co-divider"><span>OR</span></div>
+
+        <form id="coForm" novalidate>
+
+          <div class="co-row-between">
+            <h2 class="co-heading">Details</h2>
+            <a href="#" class="co-loginlink">Log in</a>
+          </div>
+          <div class="co-field">
+            <label class="co-floating">
+              <input type="email" name="email" placeholder=" " required>
+              <span>Email</span>
+            </label>
+          </div>
+
+          <h2 class="co-heading co-heading-spaced">Delivery</h2>
+
+          <div class="co-field">
+            <label class="co-select-label">Country/region
+              <select name="country">
+                <option>United States</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="co-field-row">
+            <label class="co-floating">
+              <input type="text" name="firstName" placeholder=" " required>
+              <span>First name</span>
+            </label>
+            <label class="co-floating">
+              <input type="text" name="lastName" placeholder=" " required>
+              <span>Last name</span>
+            </label>
+          </div>
+
+          <div class="co-field">
+            <label class="co-floating">
+              <input type="text" name="address" placeholder=" " required>
+              <span>Address</span>
+            </label>
+          </div>
+
+          <div class="co-field">
+            <label class="co-floating">
+              <input type="text" name="apartment" placeholder=" ">
+              <span>Apartment, suite, etc. (optional)</span>
+            </label>
+          </div>
+
+          <div class="co-field-row co-field-row-3">
+            <label class="co-floating">
+              <input type="text" name="city" placeholder=" " required>
+              <span>City</span>
+            </label>
+            <label class="co-select-label co-select-inline">
+              State
+              <select name="state" required>
+                <option value="">State</option>
+                <option>CA</option><option>NY</option><option>TX</option><option>WA</option><option>Other</option>
+              </select>
+            </label>
+            <label class="co-floating">
+              <input type="text" name="zip" placeholder=" " required>
+              <span>ZIP code</span>
+            </label>
+          </div>
+
+          <div class="co-field">
+            <label class="co-floating">
+              <input type="tel" name="phone" placeholder=" ">
+              <span>Phone (optional)</span>
+              <svg class="co-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+            </label>
+          </div>
+
+          <label class="co-checkbox-row">
+            <input type="checkbox" name="smsUpdates">
+            <span>Text me with order updates and offers</span>
+          </label>
+
+          <h2 class="co-heading co-heading-spaced">Gift Message</h2>
+          <label class="co-checkbox-row">
+            <input type="checkbox" name="giftMessage">
+            <span>Email a gift message</span>
+            <svg class="co-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+          </label>
+
+          <h2 class="co-heading co-heading-spaced">Shipping method</h2>
+          <div class="co-shipping-placeholder">Enter your shipping address to view available shipping methods.</div>
+
+          <h2 class="co-heading co-heading-spaced">Payment</h2>
+          <p class="co-muted">All transactions are secure and encrypted.</p>
+          <a href="#" class="co-loginlink co-loginlink-block">Log in to see your store credit</a>
+
+          <div class="co-payment-box">
+            <label class="co-payment-option is-active">
+              <input type="radio" name="paymentMethod" value="card" checked>
+              <svg class="co-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              <span>Card</span>
+            </label>
+
+            <div class="co-card-fields" id="coCardFields">
+              <div class="co-field co-field-cardnum">
+                <label class="co-floating">
+                  <input type="text" name="cardNumber" id="coCardNumber" placeholder=" " inputmode="numeric" maxlength="19">
+                  <span>Card number</span>
+                </label>
+                <div class="co-card-brands">
+                  <span class="co-brand co-brand-visa">VISA</span>
+                  <span class="co-brand co-brand-mc">MC</span>
+                  <span class="co-brand co-brand-amex">AMEX</span>
+                  <span class="co-brand co-brand-disc">DISC</span>
+                </div>
+              </div>
+              <div class="co-field-row">
+                <label class="co-floating">
+                  <input type="text" name="expiry" id="coExpiry" placeholder=" " inputmode="numeric" maxlength="5">
+                  <span>Expiration date</span>
+                </label>
+                <label class="co-floating">
+                  <input type="text" name="cvv" id="coCvv" placeholder=" " inputmode="numeric" maxlength="4">
+                  <span>Security code</span>
+                  <svg class="co-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </label>
+              </div>
+            </div>
+
+            <label class="co-payment-option">
+              <input type="radio" name="paymentMethod" value="paypal">
+              <span class="co-paypal-inline">Pay<b>Pal</b></span>
+              <span>PayPal</span>
+            </label>
+          </div>
+
+          <label class="co-checkbox-row co-checkbox-checked">
+            <input type="checkbox" name="billingSame" checked>
+            <span>Use shipping address as billing address</span>
+          </label>
+
+          <button type="submit" class="co-place-order-btn" id="coPlaceOrderBtn">Place Your Order</button>
+
+          <div class="co-legal-links">
+            <a href="#">Terms of service</a>
+            <a href="#">Privacy policy</a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================= RIGHT: ORDER SUMMARY ======================= -->
+    <aside class="co-right">
+      <div class="co-right-inner">
+
+        <div class="co-summary-label" id="coSummaryLabel">Free standard shipping</div>
+
+        <div class="co-summary-items" id="coSummaryItems"></div>
+
+        <div class="co-promo-row">
+          <input type="text" class="co-promo-input" placeholder="Discount code or gift card" id="coPromoInput">
+          <button type="button" class="co-promo-apply" id="coPromoApply">Apply</button>
+        </div>
+
+        <div class="co-totals">
+          <div class="co-totals-row"><span>Subtotal</span><span id="coSubtotal">$0.00</span></div>
+          <div class="co-totals-row"><span>Shipping</span><span class="co-free">FREE</span></div>
+          <div class="co-totals-row co-total-final"><span>Total</span><span id="coTotal">$0.00</span></div>
+        </div>
+
+        <div class="co-trust-row">
+          <div class="co-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Free standard<br>shipping</span>
+          </div>
+          <div class="co-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+            <span>Easy returns<br>for 365 days</span>
+          </div>
+          <div class="co-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Secure<br>payment</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="product-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="checkout.js"></script>
+
+</body>
+</html>

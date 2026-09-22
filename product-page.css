@@ -363,6 +363,63 @@
   box-shadow: 0 0 0 2px #fff, 0 0 0 3px #1a1a1a;
 }
 
+/* Size Selection (apparel categories only) */
+.pdp-size-block {
+  margin-bottom: 22px;
+}
+
+.pdp-size-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.pdp-size-selected-name {
+  font-weight: 400;
+  color: #1a1a1a;
+}
+
+.pdp-size-chart-link {
+  margin-left: auto;
+  font-size: 12px;
+  color: #1a1a1a;
+  text-decoration: underline;
+}
+
+.pdp-size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdp-size-btn {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d4d4d4;
+  border-radius: 2px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pdp-size-btn:hover {
+  border-color: #1a1a1a;
+}
+
+.pdp-size-btn.is-active {
+  background-color: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+}
+
 /* Shipping / Return Information Box (Matches Reference Image 2) */
 .pdp-shipping-box {
   background-color: #f7f7f7;
@@ -768,7 +825,7 @@
    Light grey background matching Reference Image 3 (#eeeeec)
    ============================================================ */
 .pdp-carousel-section {
-  background-color: #eeeeec;
+  background-color: #ffffff;
   width: 100%;
   padding: 48px 0;
   box-sizing: border-box;
@@ -1056,8 +1113,6 @@
    ============================================================ */
 .pdp-pfq-rating-section {
   background: #ffffff;
-  border-top: 1px solid #dbdbdb;
-  border-bottom: 1px solid #e8e8e8;
   width: 100%;
   box-sizing: border-box;
 }
@@ -1069,7 +1124,9 @@
   box-sizing: border-box;
   display: flex;
   align-items: stretch;
-  min-height: 192px;
+  min-height: 320px;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 1px solid #dbdbdb;
 }
 
 .pdp-pfq-side {
@@ -1078,25 +1135,39 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 44px 0;
+  padding: 48px 0;
   box-sizing: border-box;
 }
 
-/* LEFT: PRICE FOR QUALITY */
+/* LEFT: FIT / LENGTH / PRICE FOR QUALITY */
 .pdp-pfq-left {
-  align-items: flex-start;
-  padding-left: 20px;
-  padding-right: 48px;
+  align-items: stretch;
+  padding-left: 24px;
+  padding-right: 56px;
 }
 
-.pdp-pfq-label {
+.pfq-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.pfq-row-last { margin-bottom: 0; }
+
+.pfq-row-label {
+  flex: 0 0 160px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #1a1a1a;
-  margin-bottom: 20px;
+}
+
+.pfq-row-content {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .pdp-pfq-scale-wrap {
@@ -1109,7 +1180,7 @@
   height: 12px;
   display: flex;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
 }
 
 .pdp-pfq-line {
@@ -1139,67 +1210,67 @@
 .pdp-pfq-scale-min,
 .pdp-pfq-scale-max {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   color: #5a5a5a;
   letter-spacing: 0;
   line-height: 1.2;
 }
 
-/* CENTER VERTICAL DIVIDER */
+/* CENTER VERTICAL DIVIDER — inset, not touching the top/bottom rules */
 .pdp-pfq-divider {
   flex: 0 0 1px;
   background: #dbdbdb;
   align-self: stretch;
-  margin: 0;
+  margin: 48px 0;
 }
 
 /* RIGHT: RATING */
 .pdp-pfq-right {
   align-items: center;
-  padding-left: 48px;
-  padding-right: 20px;
+  padding-left: 56px;
+  padding-right: 24px;
 }
 
 .pdp-pfq-stars {
-  font-size: 16px;
+  font-size: 20px;
   color: #1a1a1a;
-  letter-spacing: 3px;
+  letter-spacing: 6px;
   line-height: 1;
-  margin-bottom: 6px;
+  margin-bottom: 14px;
 }
 
 .pdp-pfq-rating-num {
   font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 34px;
+  font-size: 48px;
   font-weight: 400;
   color: #1a1a1a;
   letter-spacing: -0.01em;
   line-height: 1.1;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .pdp-pfq-review-count {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #1a1a1a;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
 }
 
 .pdp-pfq-review-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 32px;
+  height: 52px;
+  padding: 0 40px;
   border: 1px solid #1a1a1a;
   border-radius: 50px;
   background: transparent;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1239,8 +1310,18 @@
     padding-left: 0;
     padding-right: 0;
   }
-  .pdp-pfq-label {
+  .pfq-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
     text-align: center;
+  }
+  .pfq-row-label {
+    flex: 0 0 auto;
+  }
+  .pdp-pfq-scale-wrap {
+    max-width: 280px;
   }
 }
 

@@ -1,0 +1,499 @@
+/* ============================================================
+   QUINCE — CHECKOUT PAGE
+   Two-column layout: left scrollable form, right sticky order
+   summary. Reuses the site's Helvetica Neue body font, EB
+   Garamond wordmark, #1a1a1a ink and #f5c9a0 announcement peach.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Announcement bar */
+.co-announcement {
+  background-color: #f5c9a0;
+  text-align: center;
+  padding: 10px 12px;
+}
+
+.co-announcement p {
+  font-size: 12.5px;
+  color: #2a1a0e;
+  letter-spacing: 0.02em;
+}
+
+/* Layout */
+.co-layout {
+  display: flex;
+  min-height: calc(100vh - 40px);
+}
+
+.co-left {
+  flex: 1 1 58%;
+  display: flex;
+  justify-content: center;
+  padding: 48px 24px 80px;
+}
+
+.co-left-inner { width: 100%; max-width: 480px; }
+
+.co-right {
+  flex: 1 1 42%;
+  max-width: 520px;
+  background: #f7f6f4;
+  border-left: 1px solid #ececec;
+}
+
+.co-right-inner {
+  position: sticky;
+  top: 0;
+  padding: 48px 40px 40px;
+}
+
+/* Logo */
+.co-logo {
+  display: block;
+  text-align: center;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 32px;
+  color: #1a1a1a;
+  margin-bottom: 28px;
+}
+
+/* Timer */
+.co-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #1a1a1a;
+  margin-bottom: 28px;
+}
+
+.co-timer svg { width: 18px; height: 18px; flex-shrink: 0; color: #767676; }
+
+/* Section labels */
+.co-section-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.co-center { text-align: center; }
+
+/* PayPal express button */
+.co-paypal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  background-color: #ffc439;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.co-paypal-pay { color: #003087; }
+.co-paypal-pal { color: #009cde; }
+
+/* Divider */
+.co-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin: 0 0 26px;
+}
+
+.co-divider::before,
+.co-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e2e2;
+}
+
+.co-divider span { padding: 0 14px; }
+
+/* Headings */
+.co-heading {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.co-heading-spaced { margin-top: 30px; }
+
+.co-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.co-row-between .co-heading { margin-bottom: 0; }
+
+.co-loginlink {
+  font-size: 13px;
+  text-decoration: underline;
+  color: #1a1a1a;
+}
+
+.co-loginlink-block { display: block; margin-bottom: 16px; }
+
+.co-muted { font-size: 12.5px; color: #767676; margin: 0 0 10px; }
+
+/* Fields */
+.co-field { margin-bottom: 14px; }
+
+.co-field-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.co-field-row .co-field,
+.co-field-row .co-floating,
+.co-field-row .co-select-label { flex: 1; margin-bottom: 0; min-width: 0; }
+
+.co-field-row-3 { align-items: stretch; }
+
+.co-floating {
+  position: relative;
+  display: block;
+}
+
+.co-floating input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  padding: 20px 14px 6px;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+}
+
+.co-floating input:focus {
+  border-color: #1a1a1a;
+  border-width: 2px;
+  padding-left: 13px;
+}
+
+.co-floating span {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  font-size: 14px;
+  color: #8a8a8a;
+  pointer-events: none;
+  transition: all 0.15s ease;
+}
+
+.co-floating input:focus + span,
+.co-floating input:not(:placeholder-shown) + span {
+  top: 7px;
+  font-size: 10.5px;
+  color: #767676;
+}
+
+.co-info-icon {
+  position: absolute;
+  right: 14px;
+  top: 18px;
+  width: 16px;
+  height: 16px;
+  color: #999;
+}
+
+.co-select-label {
+  display: block;
+  font-size: 10.5px;
+  color: #767676;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  padding: 6px 14px 6px;
+}
+
+.co-select-label select {
+  display: block;
+  width: 100%;
+  height: 30px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: transparent;
+  font-family: inherit;
+  margin-top: 2px;
+}
+
+.co-select-inline { display: flex; flex-direction: column; justify-content: center; height: 52px; padding-top: 0; }
+
+/* Checkbox rows */
+.co-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.co-checkbox-row input { width: 16px; height: 16px; accent-color: #1a1a1a; flex-shrink: 0; }
+.co-checkbox-row .co-info-icon { position: static; margin-left: -2px; }
+.co-checkbox-checked { margin-top: 20px; }
+
+/* Shipping placeholder */
+.co-shipping-placeholder {
+  background: #f6f6f4;
+  border-radius: 6px;
+  padding: 16px;
+  font-size: 12.5px;
+  color: #8a8a8a;
+}
+
+/* Payment box */
+.co-payment-box {
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 12px 0 20px;
+}
+
+.co-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+}
+
+.co-payment-option + .co-payment-option { border-top: 1px solid #eee; }
+.co-payment-option input[type="radio"] { width: 16px; height: 16px; accent-color: #1a1a1a; }
+.co-payment-option .co-card-icon { width: 20px; height: 20px; color: #1a1a1a; }
+.co-payment-option.is-active { background: #faf9f7; }
+
+.co-paypal-inline { font-family: Georgia, serif; font-style: italic; font-weight: 700; color: #003087; }
+.co-paypal-inline b { color: #009cde; font-style: italic; }
+
+.co-card-fields {
+  padding: 0 16px 16px;
+  background: #faf9f7;
+}
+
+.co-field-cardnum { position: relative; }
+
+.co-card-brands {
+  position: absolute;
+  right: 12px;
+  top: 15px;
+  display: flex;
+  gap: 4px;
+}
+
+.co-brand {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  border-radius: 2px;
+  padding: 3px 4px;
+  line-height: 1;
+}
+
+.co-brand-visa { background: #1a1f71; }
+.co-brand-mc   { background: #eb001b; }
+.co-brand-amex { background: #2e77bc; }
+.co-brand-disc { background: #ff6000; }
+
+/* Place order */
+.co-place-order-btn {
+  display: block;
+  width: 100%;
+  height: 54px;
+  background-color: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.co-place-order-btn:hover { background-color: #333; }
+.co-place-order-btn:disabled { background-color: #2a8a4a; cursor: default; }
+
+.co-legal-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.co-legal-links a {
+  font-size: 12px;
+  color: #767676;
+  text-decoration: underline;
+}
+
+/* Right column: order summary */
+.co-summary-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 18px;
+}
+
+.co-summary-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+
+.co-summary-item { display: flex; align-items: center; gap: 14px; }
+
+.co-summary-img-wrap { position: relative; flex-shrink: 0; }
+
+.co-summary-img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #ececec;
+  display: block;
+}
+
+.co-summary-qty {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #767676;
+  color: #fff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.co-summary-meta { flex: 1; min-width: 0; }
+.co-summary-name { font-size: 13.5px; font-weight: 600; }
+.co-summary-variant { font-size: 12px; color: #767676; margin-top: 2px; }
+.co-summary-price { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+
+.co-summary-empty { font-size: 13px; color: #8a8a8a; }
+
+/* Promo */
+.co-promo-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.co-promo-input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  outline: none;
+  background: #fff;
+}
+
+.co-promo-apply {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  background: #ececec;
+  color: #767676;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.co-promo-apply.is-active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+/* Totals */
+.co-totals { border-top: 1px solid #e2e0dc; padding-top: 16px; margin-bottom: 26px; }
+
+.co-totals-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.co-totals-row .co-free { color: #2a8a4a; font-weight: 600; }
+
+.co-total-final {
+  font-size: 16px;
+  font-weight: 700;
+  border-top: 1px solid #e2e0dc;
+  padding-top: 12px;
+  margin-bottom: 0;
+}
+
+/* Trust row */
+.co-trust-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #e2e0dc;
+  padding-top: 20px;
+}
+
+.co-trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #1a1a1a;
+  text-align: center;
+  flex: 1;
+}
+
+.co-trust-item svg { width: 26px; height: 26px; color: #1a1a1a; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .co-layout { flex-direction: column-reverse; }
+  .co-right { max-width: 100%; border-left: none; border-bottom: 1px solid #ececec; }
+  .co-right-inner { position: static; padding: 32px 20px; }
+  .co-left { padding: 32px 20px 60px; }
+}

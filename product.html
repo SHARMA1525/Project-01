@@ -7,6 +7,7 @@
   <title>Quince | Product</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="product-page.css">
+  <link rel="stylesheet" href="cart-drawer.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
@@ -176,6 +177,17 @@
           </div>
         </div>
 
+        <!-- Size Selection (apparel categories only) -->
+        <div class="pdp-size-block" id="pdpSizeBlock" style="display:none;">
+          <div class="pdp-size-label">
+            Size: <span id="pdpSizeSelected" class="pdp-size-selected-name"></span>
+            <a href="#" class="pdp-size-chart-link" id="pdpSizeChartLink">Size Chart</a>
+          </div>
+          <div class="pdp-size-options" id="pdpSizeOptions" role="radiogroup" aria-label="Select size">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
         <!-- Shipping / Return Information Box -->
         <div class="pdp-shipping-box" id="pdpShippingBox">
           <p id="pdpShippingText1">Once shipped, orders are delivered in 2-3 weeks with our free white glove service.</p>
@@ -211,10 +223,10 @@
           </div>
           <div class="pdp-feature-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-              <line x1="1" y1="10" x2="23" y2="10"/>
+              <path d="M3 12a9 9 0 1 0 3-6.7"/>
+              <polyline points="3 4 3 9 8 9"/>
             </svg>
-            <span>Pay in installments</span>
+            <span>365-day easy returns</span>
           </div>
           <div class="pdp-feature-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -623,19 +635,51 @@
   <section class="pdp-pfq-rating-section" id="pdpPfqRating" aria-label="Price for quality and rating">
     <div class="pdp-pfq-inner">
 
-      <!-- LEFT: PRICE FOR QUALITY -->
+      <!-- LEFT: FIT / LENGTH / PRICE FOR QUALITY -->
       <div class="pdp-pfq-side pdp-pfq-left">
-        <div class="pdp-pfq-label">PRICE FOR QUALITY</div>
-        <div class="pdp-pfq-scale-wrap">
-          <div class="pdp-pfq-scale">
-            <div class="pdp-pfq-line"></div>
-            <div class="pdp-pfq-indicator" style="left: calc(100% - 6px);" aria-hidden="true"></div>
-          </div>
-          <div class="pdp-pfq-scale-labels">
-            <span class="pdp-pfq-scale-min">Expensive price</span>
-            <span class="pdp-pfq-scale-max">Unbeatable price</span>
+
+        <div class="pfq-row">
+          <span class="pfq-row-label">FIT</span>
+          <div class="pfq-row-content">
+            <div class="pdp-pfq-scale">
+              <div class="pdp-pfq-line"></div>
+              <div class="pdp-pfq-indicator" style="left: 50%;" aria-hidden="true"></div>
+            </div>
+            <div class="pdp-pfq-scale-labels">
+              <span class="pdp-pfq-scale-min">Runs small</span>
+              <span class="pdp-pfq-scale-max">Runs large</span>
+            </div>
           </div>
         </div>
+
+        <div class="pfq-row">
+          <span class="pfq-row-label">LENGTH</span>
+          <div class="pfq-row-content">
+            <div class="pdp-pfq-scale">
+              <div class="pdp-pfq-line"></div>
+              <div class="pdp-pfq-indicator" style="left: 50%;" aria-hidden="true"></div>
+            </div>
+            <div class="pdp-pfq-scale-labels">
+              <span class="pdp-pfq-scale-min">Runs short</span>
+              <span class="pdp-pfq-scale-max">Runs long</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pfq-row pfq-row-last">
+          <span class="pfq-row-label">PRICE FOR QUALITY</span>
+          <div class="pfq-row-content">
+            <div class="pdp-pfq-scale">
+              <div class="pdp-pfq-line"></div>
+              <div class="pdp-pfq-indicator" style="left: calc(100% - 6px);" aria-hidden="true"></div>
+            </div>
+            <div class="pdp-pfq-scale-labels">
+              <span class="pdp-pfq-scale-min">Expensive price</span>
+              <span class="pdp-pfq-scale-max">Unbeatable price</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- CENTER DIVIDER -->
@@ -830,6 +874,8 @@
 
   <!-- Scripts -->
   <script src="product-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="cart-drawer.js"></script>
   <script src="product.js"></script>
 
 </body>
