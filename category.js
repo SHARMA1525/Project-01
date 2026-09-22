@@ -336,7 +336,8 @@ var PRODUCTS = {
     { id:'fn9',  name:'Solid Oak Dining Table',              price:'$899.00',        rating:4.9, colors:['#c4a870','#1a1a1a'], badge:'Best seller',                type:'Tables',  material:'Wood',    style:'Classic', img:'https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=500&auto=format&fit=crop&q=80', subcat:'Tables' },
     { id:'fn10', name:'Linen Cube Ottoman',                  price:'$229.00',        rating:4.7, colors:['#f5f0e8','#888','#d4c8b8','#98a890'], badge:'New',       type:'Chairs',  material:'Linen',   style:'Classic', img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=80', subcat:'Chairs' },
     { id:'fn11', name:'Handwoven Jute Rug 8x10',             price:'$349.00',        rating:4.6, colors:['#c4a870','#f5f0e8'], badge:null,                        type:'Rugs',    material:'Jute',    style:'Casual',  img:'assets/images/rugs.webp', subcat:'Rugs' },
-    { id:'fn12', name:'Boucle Accent Chair',                 price:'$479.00',        rating:4.8, colors:['#f5f0e8','#d4c8b8','#c4a870'], badge:'New',             type:'Chairs',  material:'Boucle',  style:'Modern',  img:'https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=500&auto=format&fit=crop&q=80', subcat:'Chairs' }
+    { id:'fn12', name:'Boucle Accent Chair',                 price:'$479.00',        rating:4.8, colors:['#f5f0e8','#d4c8b8','#c4a870'], badge:'New',             type:'Chairs',  material:'Boucle',  style:'Modern',  img:'https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=500&auto=format&fit=crop&q=80', subcat:'Chairs' },
+    { id:'fn13', name:'Reclaimed Oak Waterfall Console Table', price:'$1,400.00',     rating:4.9, colors:['#c4a870','#8a4a30','#1a1a1a'], badge:'Best seller',     type:'Tables',  material:'Wood',    style:'Modern',  img:'https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=500&auto=format&fit=crop&q=80', subcat:'Tables' }
   ],
   jewelry: [
     { id:'jw1',  name:'14K Gold Thin Hoop Earrings',          price:'$45.00',  rating:4.9, colors:['#c9a84c'], badge:'New',         type:'Earrings',  material:'Gold',  style:'Classic', img:'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?w=500&auto=format&fit=crop&q=80', subcat:'Earrings' },
@@ -627,6 +628,17 @@ function renderProducts() {
         btn.classList.add('is-liked');
         btn.setAttribute('aria-pressed', 'true');
         btn.setAttribute('aria-label', 'Remove from wishlist');
+      }
+    });
+  });
+
+  // Product card click handlers — navigate to product description page
+  grid.querySelectorAll('.cat-product-card').forEach(function(card) {
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('.cat-heart-btn')) return;
+      var id = card.getAttribute('data-id');
+      if (id) {
+        window.location.href = 'product.html?id=' + encodeURIComponent(id);
       }
     });
   });

@@ -1,0 +1,1254 @@
+/* ============================================================
+   QUINCE — PRODUCT DETAIL PAGE (PDP) STYLESHEET
+   Matches reference layout:
+   - Header & Nav preserved from style.css
+   - Dynamic breadcrumb
+   - Left gallery: vertical thumbnails on far left + large image
+   - Right info: Title, Reviews, Price, Swatches, Info box,
+     Pill-shaped CTA, Klarna, Features, Description, Accordions,
+     Beyond Compare table
+   - Responsive breakpoints
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. LAYOUT & CONTAINER
+   ---------------------------------------------------------- */
+.pdp-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 32px 80px;
+  min-height: 80vh;
+}
+
+/* ----------------------------------------------------------
+   2. BREADCRUMBS
+   ---------------------------------------------------------- */
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 28px;
+}
+
+.pdp-breadcrumb a {
+  color: #666;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.pdp-breadcrumb a:hover {
+  color: #1a1a1a;
+  text-decoration: underline;
+}
+
+.pdp-breadcrumb .bc-sep {
+  color: #aaa;
+}
+
+.pdp-breadcrumb .bc-current {
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+/* ----------------------------------------------------------
+   3. TWO-COLUMN LAYOUT
+   ---------------------------------------------------------- */
+.pdp-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* ----------------------------------------------------------
+   4. LEFT GALLERY (THUMBNAILS + LARGE IMAGE)
+   ---------------------------------------------------------- */
+.pdp-gallery {
+  display: flex;
+  gap: 16px;
+  position: sticky;
+  top: 80px;
+}
+
+/* Vertical Thumbnails on Far Left */
+.pdp-thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 76px;
+  flex-shrink: 0;
+  max-height: 640px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd transparent;
+}
+
+.pdp-thumbnails::-webkit-scrollbar {
+  width: 4px;
+}
+.pdp-thumbnails::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 4px;
+}
+
+.pdp-thumb-item {
+  width: 76px;
+  height: 96px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #f7f5f2;
+  padding: 0;
+  transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pdp-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.pdp-thumb-item:hover,
+.pdp-thumb-item.is-active {
+  border-color: #1a1a1a;
+}
+
+.pdp-thumb-item:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+/* Main Image Container */
+.pdp-main-image-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+  background-color: #f7f5f2;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-main-image {
+  width: 100%;
+  height: 100%;
+  max-height: 720px;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+.pdp-main-image.is-fading {
+  opacity: 0.35;
+}
+
+/* Gallery heart button */
+.pdp-gallery-heart {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pdp-gallery-heart:hover {
+  transform: scale(1.08);
+  background: #fff;
+}
+
+.pdp-gallery-heart svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 1.8;
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+.pdp-gallery-heart.is-liked svg {
+  fill: #e8875a;
+  stroke: #e8875a;
+}
+
+/* Zoom lens inside large image wrap */
+.pdp-zoom-lens {
+  position: absolute;
+  width: 180px;
+  height: 220px;
+  background-color: rgba(210, 210, 210, 0.45);
+  pointer-events: none;
+  display: none;
+  z-index: 20;
+  border: 1px solid rgba(180, 180, 180, 0.4);
+}
+
+/* Zoom preview box positioned on the right */
+.pdp-zoom-preview {
+  position: absolute;
+  top: 0;
+  background-color: #f7f5f2;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8e8e8;
+  z-index: 50;
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ----------------------------------------------------------
+   5. RIGHT INFO SECTION
+   ---------------------------------------------------------- */
+.pdp-info {
+  display: flex;
+  flex-direction: column;
+  color: #1a1a1a;
+}
+
+/* Title (Matches Reference Image 2: clean sans-serif, not bold) */
+.pdp-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  letter-spacing: 0;
+  color: #1a1a1a;
+}
+
+/* Rating Row */
+.pdp-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 11px;
+}
+
+.pdp-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #1a1a1a;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.pdp-star {
+  color: #1a1a1a;
+}
+.pdp-star.empty {
+  color: #d8d8d8;
+}
+
+.pdp-review-count {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pdp-review-count:hover {
+  color: #555;
+}
+
+/* Price Section (Matches Reference Image 2: 2x2 grid, elegant weight) */
+.pdp-price-section {
+  margin-bottom: 22px;
+}
+
+.pdp-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 3px;
+}
+
+.pdp-price {
+  font-size: 18px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 0;
+}
+
+.pdp-original-price {
+  font-size: 16px;
+  color: #767676;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.pdp-price-subrow {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.pdp-savings {
+  font-size: 12px;
+  color: #767676;
+  font-weight: 400;
+  min-width: 80px;
+}
+
+.pdp-retail-label {
+  font-size: 12px;
+  color: #767676;
+  font-weight: 400;
+}
+
+/* Color Block */
+.pdp-color-block {
+  margin-bottom: 22px;
+}
+
+.pdp-color-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.pdp-color-selected-name {
+  font-weight: 400;
+  color: #1a1a1a;
+}
+
+.pdp-color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdp-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.pdp-color-swatch:hover {
+  transform: scale(1.08);
+}
+
+.pdp-color-swatch.is-active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #1a1a1a;
+}
+
+/* Shipping / Return Information Box (Matches Reference Image 2) */
+.pdp-shipping-box {
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.pdp-shipping-box p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #444;
+  font-weight: 400;
+  margin: 0;
+}
+
+.pdp-shipping-box p + p {
+  margin-top: 12px;
+}
+
+/* In Stock / Zip delivery text */
+.pdp-stock-zip-info {
+  font-size: 11.5px;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+.pdp-zip-link {
+  color: #1a1a1a;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ADD TO BAG BUTTON (Matches Reference Image 2: soft warm peach-orange, pill shape) */
+.pdp-add-btn {
+  display: block;
+  width: 100%;
+  height: 48px;
+  line-height: 48px;
+  padding: 0 24px;
+  background-color: #f69766;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: none;
+  margin-bottom: 12px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.pdp-add-btn:hover {
+  background-color: #e58756;
+}
+
+.pdp-add-btn:active {
+  transform: scale(0.99);
+}
+
+.pdp-add-btn.is-added {
+  background-color: #2a8a4a;
+}
+
+/* Cart badge counter in header */
+.pdp-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background-color: #e8875a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Installment Note (Matches Reference Image 2) */
+.pdp-installment {
+  font-size: 11.5px;
+  color: #333;
+  text-align: center;
+  margin-bottom: 22px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.pdp-installment p {
+  margin: 0 0 2px;
+}
+
+.pdp-klarna-link {
+  color: #333;
+  text-decoration: underline;
+  font-size: 11px;
+  display: inline-block;
+}
+
+/* 3 Feature Rows (Matches Reference Image 2: clean, no heavy border box) */
+.pdp-features {
+  border: none;
+  padding: 0;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdp-feature-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #333;
+  font-weight: 400;
+}
+
+.pdp-feature-row svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+/* Divider */
+.pdp-divider {
+  border: 0;
+  border-top: 1px solid #e8e8e8;
+  margin: 0 0 24px;
+}
+
+/* Product Description (Matches Reference Image 2: clean body text) */
+.pdp-description {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #333;
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+/* Accordions */
+.pdp-accordions {
+  border-top: 1px solid #e8e4de;
+  margin-bottom: 40px;
+}
+
+.pdp-accordion {
+  border-bottom: 1px solid #e8e4de;
+}
+
+.pdp-accordion-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  transition: color 0.15s;
+}
+
+.pdp-accordion-btn:hover {
+  color: #666;
+}
+
+.pdp-accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.pdp-accordion.is-open .pdp-accordion-icon {
+  transform: rotate(180deg);
+}
+
+.pdp-accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pdp-accordion-body ul {
+  padding: 0 0 18px 18px;
+  margin: 0;
+  list-style: disc;
+}
+
+.pdp-accordion-body li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* ----------------------------------------------------------
+   6. BEYOND COMPARE SECTION
+   ---------------------------------------------------------- */
+.pdp-compare-section {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 2px solid #1a1a1a;
+}
+
+.pdp-compare-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.pdp-compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pdp-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.pdp-compare-table th,
+.pdp-compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ebe6df;
+}
+
+.pdp-compare-table th {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+  background-color: #faf8f5;
+}
+
+.pdp-compare-table th.col-quince,
+.pdp-compare-table td.col-quince {
+  background-color: #f5f1eb;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.pdp-compare-table th.col-quince {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.pdp-compare-table td.row-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #444;
+  width: 40%;
+}
+
+.pdp-compare-check {
+  color: #2a8a4a;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.pdp-compare-cross {
+  color: #999;
+  font-size: 13px;
+}
+
+/* ----------------------------------------------------------
+   7. RESPONSIVE BREAKPOINTS
+   ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .pdp-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .pdp-thumbnails {
+    width: 64px;
+  }
+  .pdp-thumb-item {
+    width: 64px;
+    height: 82px;
+  }
+  .pdp-main-image-wrap {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 860px) {
+  .pdp-zoom-lens,
+  .pdp-zoom-preview {
+    display: none !important;
+  }
+
+  .pdp-main {
+    padding: 14px 20px 60px;
+  }
+
+  .pdp-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .pdp-gallery {
+    position: static;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .pdp-thumbnails {
+    flex-direction: row;
+    width: 100%;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+  }
+
+  .pdp-thumb-item {
+    width: 68px;
+    height: 86px;
+  }
+
+  .pdp-main-image-wrap {
+    min-height: 380px;
+    max-height: 520px;
+  }
+
+  .pdp-title {
+    font-size: 20px;
+  }
+
+  .pdp-price {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pdp-main {
+    padding: 12px 16px 48px;
+  }
+
+  .pdp-breadcrumb {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .pdp-main-image-wrap {
+    min-height: 320px;
+    max-height: 420px;
+  }
+
+  .pdp-thumb-item {
+    width: 58px;
+    height: 74px;
+  }
+
+  .pdp-title {
+    font-size: 18px;
+  }
+
+  .pdp-price {
+    font-size: 16px;
+  }
+
+  .pdp-add-btn {
+    height: 44px;
+    line-height: 44px;
+    font-size: 12px;
+  }
+
+  .pdp-compare-table {
+    font-size: 11px;
+  }
+  .pdp-compare-table th,
+  .pdp-compare-table td {
+    padding: 9px 8px;
+  }
+}
+
+/* ============================================================
+   PDP CAROUSEL SECTIONS — "SHOP THE LOOK" & "MORE TO EXPLORE"
+   Light grey background matching Reference Image 3 (#eeeeec)
+   ============================================================ */
+.pdp-carousel-section {
+  background-color: #eeeeec;
+  width: 100%;
+  padding: 48px 0;
+  box-sizing: border-box;
+}
+
+.pdp-carousel-section.pdp-shop-the-look {
+  padding-bottom: 24px;
+}
+
+.pdp-carousel-section.pdp-more-to-explore {
+  padding-top: 24px;
+  padding-bottom: 56px;
+}
+
+.pdp-carousel-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.pdp-carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.pdp-carousel-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.pdp-carousel-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pdp-carousel-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a1a;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+.pdp-carousel-arrow:disabled {
+  border-color: #dcdcdc;
+  color: #bbbbbb;
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pdp-carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.pdp-carousel-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* Individual Product Card */
+.pdp-card {
+  flex: 0 0 calc((100% - 60px) / 4);
+  max-width: calc((100% - 60px) / 4);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.pdp-card-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.25;
+  overflow: hidden;
+  background-color: #e5e5e3;
+  border-radius: 2px;
+}
+
+.pdp-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.pdp-card:hover .pdp-card-img {
+  transform: scale(1.02);
+}
+
+.pdp-card-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #1a1a1a;
+  transition: transform 0.15s ease;
+}
+
+.pdp-card-heart-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pdp-card-heart-btn:hover {
+  transform: scale(1.15);
+}
+
+.pdp-card-heart-btn.active svg {
+  fill: #1a1a1a;
+}
+
+.pdp-card-img-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #2a2a2a;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 3px 8px;
+  border-radius: 2px;
+  z-index: 2;
+  line-height: 1.2;
+}
+
+.pdp-card-hotspot-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 300;
+  cursor: pointer;
+  z-index: 2;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.pdp-card-hotspot-btn:hover {
+  transform: scale(1.1);
+}
+
+.pdp-card-meta {
+  padding-top: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.pdp-card-title-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+.pdp-card-title {
+  font-size: 13px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+  flex: 1;
+}
+
+.pdp-card-price {
+  font-size: 13px;
+  font-weight: 400;
+  color: #1a1a1a;
+  white-space: nowrap;
+  margin-left: auto;
+  text-align: right;
+}
+
+.pdp-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #1a1a1a;
+  font-weight: 400;
+}
+
+.pdp-card-star {
+  font-size: 12px;
+  color: #1a1a1a;
+  line-height: 1;
+}
+
+.pdp-card-score {
+  font-size: 12px;
+}
+
+.pdp-card-delivery-badge {
+  display: inline-block;
+  margin-top: 6px;
+  background-color: #e2e2df;
+  color: #333333;
+  font-size: 11px;
+  font-weight: 400;
+  padding: 3px 6px;
+  border-radius: 2px;
+  line-height: 1.2;
+}
+
+/* Responsive adjustments for PDP Carousels */
+@media (max-width: 1024px) {
+  .pdp-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    max-width: calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .pdp-carousel-container {
+    padding: 0 20px;
+  }
+  .pdp-carousel-track {
+    gap: 16px;
+  }
+  .pdp-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .pdp-carousel-section {
+    padding: 32px 0;
+  }
+  .pdp-carousel-container {
+    padding: 0 16px;
+  }
+  .pdp-card {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+}
+
+
+/* ============================================================
+   PDP — PRICE FOR QUALITY + RATING SECTION
+   LEFT: PRICE FOR QUALITY  |  RIGHT: RATING
+   ============================================================ */
+.pdp-pfq-rating-section {
+  background: #ffffff;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 1px solid #e8e8e8;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pdp-pfq-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  min-height: 192px;
+}
+
+.pdp-pfq-side {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 44px 0;
+  box-sizing: border-box;
+}
+
+/* LEFT: PRICE FOR QUALITY */
+.pdp-pfq-left {
+  align-items: flex-start;
+  padding-left: 20px;
+  padding-right: 48px;
+}
+
+.pdp-pfq-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.pdp-pfq-scale-wrap {
+  width: 100%;
+  max-width: 320px;
+}
+
+.pdp-pfq-scale {
+  position: relative;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pdp-pfq-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #c8c8c8;
+}
+
+.pdp-pfq-indicator {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  transform: translateX(-50%);
+  left: calc(100% - 2px);
+}
+
+.pdp-pfq-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.pdp-pfq-scale-min,
+.pdp-pfq-scale-max {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5a5a5a;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* CENTER VERTICAL DIVIDER */
+.pdp-pfq-divider {
+  flex: 0 0 1px;
+  background: #dbdbdb;
+  align-self: stretch;
+  margin: 0;
+}
+
+/* RIGHT: RATING */
+.pdp-pfq-right {
+  align-items: center;
+  padding-left: 48px;
+  padding-right: 20px;
+}
+
+.pdp-pfq-stars {
+  font-size: 16px;
+  color: #1a1a1a;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.pdp-pfq-rating-num {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.pdp-pfq-review-count {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.pdp-pfq-review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 32px;
+  border: 1px solid #1a1a1a;
+  border-radius: 50px;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.pdp-pfq-review-btn:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .pdp-pfq-inner {
+    flex-direction: column;
+    padding: 0 20px;
+    min-height: unset;
+  }
+  .pdp-pfq-divider {
+    flex: 0 0 1px;
+    height: 1px;
+    width: 100%;
+    align-self: auto;
+  }
+  .pdp-pfq-side {
+    padding: 36px 0;
+    align-items: center;
+  }
+  .pdp-pfq-left {
+    align-items: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .pdp-pfq-right {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .pdp-pfq-label {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pdp-pfq-inner {
+    padding: 0 16px;
+  }
+  .pdp-pfq-rating-num {
+    font-size: 28px;
+  }
+}
