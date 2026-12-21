@@ -247,6 +247,17 @@
   flex-shrink: 0;
 }
 
+#filterMainBtn {
+  padding: 8px 22px;
+  font-size: 13px;
+  gap: 7px;
+}
+
+#filterMainBtn .fp-icon {
+  width: 15px;
+  height: 15px;
+}
+
 .fp-caret {
   width: 11px;
   height: 11px;

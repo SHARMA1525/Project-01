@@ -731,27 +731,13 @@ function renderFilterBar() {
   var rightEl = document.getElementById('catFilterRight');
   if (!leftEl || !rightEl) return;
 
-  var typeOpts = FILTER_OPTIONS_TYPE[state.category] || [];
-  var matOpts  = FILTER_OPTIONS_MATERIAL[state.category] || [];
-
   leftEl.innerHTML =
     '<button class="fp" id="filterMainBtn" aria-label="All filters">'
     + '<svg class="fp-icon" viewBox="0 0 24 24" aria-hidden="true">'
     + '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>'
-    + '</svg> Filter</button>'
-    + (typeOpts.length ? buildPillDropdown('type',     'Product Type', typeOpts)  : '')
-    + buildPillDropdown('material', 'Material',     matOpts)
-    + buildPillDropdown('style',    'Style',        FILTER_OPTIONS_STYLE);
+    + '</svg> Filter</button>';
 
-  rightEl.innerHTML =
-    '<span class="cat-item-count" id="catItemCount">0 items</span>'
-    + buildSortPill();
-
-  attachFilterListeners();
-  // update count after rendering
-  var total = getFilteredProducts().length;
-  var countEl = document.getElementById('catItemCount');
-  if (countEl) countEl.textContent = total + ' items';
+  rightEl.innerHTML = '';
 }
 
 function attachFilterListeners() {
@@ -977,6 +963,7 @@ if (document.readyState === 'loading') {
           buildSection('availability', 'Availability',  buildAvailContent()),
           buildSection('price',        'Price',         buildPriceContent()),
           buildSection('garment',      'Garment Type',  buildGarmentContent()),
+          buildSection('style',        'Style',         buildStyleContent()),
         '</div>',
         '<div class="fdr-footer">',
           '<button class="fdr-clear-btn" id="fdrClearBtn" type="button">Clear All</button>',
@@ -1089,6 +1076,16 @@ if (document.readyState === 'loading') {
       + '</div>';
   }
 
+  function buildStyleContent() {
+    return '<div class="fdr-options">'
+      + FILTER_OPTIONS_STYLE.map(function(st) {
+          var sel = (state.activeFilters.style || []).indexOf(st) !== -1;
+          return '<button class="fdr-opt-btn' + (sel ? ' is-selected' : '') + '" data-style="' + st + '" type="button">'
+            + st + '</button>';
+        }).join('')
+      + '</div>';
+  }
+
   function getCharacteristicsForCategory() {
     var all = PRODUCTS[state.category] || [];
     var cats = { 'Boat': 0, 'Round': 0, 'Square': 0, 'V-Neck': 0, 'Crewneck': 0, 'Turtleneck': 0 };
@@ -1152,7 +1149,8 @@ if (document.readyState === 'loading') {
       { id: 'materials',      label: 'Materials',       content: buildMaterialContent() },
       { id: 'availability',   label: 'Availability',    content: buildAvailContent() },
       { id: 'price',          label: 'Price',           content: buildPriceContent() },
-      { id: 'garment',        label: 'Garment Type',    content: buildGarmentContent() }
+      { id: 'garment',        label: 'Garment Type',    content: buildGarmentContent() },
+      { id: 'style',          label: 'Style',           content: buildStyleContent() }
     ];
     body.innerHTML = sections.map(function(s) {
       var open = openSections.hasOwnProperty(s.id) ? openSections[s.id] : (s.id === 'sort');
@@ -1279,6 +1277,18 @@ if (document.readyState === 'loading') {
         var idx = state.activeFilters.type.indexOf(t);
         if (idx !== -1) { state.activeFilters.type.splice(idx, 1); btn.classList.remove('is-selected'); }
         else            { state.activeFilters.type.push(t);        btn.classList.add('is-selected'); }
+        applyDrawerFilters(false);
+      });
+    });
+
+    /* --- Style --- */
+    body.querySelectorAll('[data-style]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var st = btn.getAttribute('data-style');
+        if (!state.activeFilters.style) state.activeFilters.style = [];
+        var idx = state.activeFilters.style.indexOf(st);
+        if (idx !== -1) { state.activeFilters.style.splice(idx, 1); btn.classList.remove('is-selected'); }
+        else            { state.activeFilters.style.push(st);        btn.classList.add('is-selected'); }
         applyDrawerFilters(false);
       });
     });
