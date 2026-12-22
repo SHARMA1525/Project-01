@@ -125,6 +125,11 @@
   display: block;
 }
 
+.cat-circle-img-wrap img[src=""],
+.cat-product-img img[src=""] {
+  opacity: 0;
+}
+
 .cat-circle-name {
   font-size: 11px;
   color: #1a1a1a;
@@ -541,7 +546,7 @@
 }
 
 /* ----------------------------------------------------------
-   EMPTY STATE
+   EMPTY STATE & COMING SOON
    ---------------------------------------------------------- */
 .cat-empty {
   grid-column: 1 / -1;
@@ -549,6 +554,41 @@
   padding: 80px 0;
   color: #888;
   font-size: 15px;
+}
+
+.cat-coming-soon {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 96px 20px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.cat-coming-soon-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.cat-coming-soon-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.cat-gallery-card {
+  cursor: default;
+}
+
+.cat-gallery-card .cat-product-name {
+  font-size: 13px;
+  padding-top: 2px;
 }
 
 /* ----------------------------------------------------------
