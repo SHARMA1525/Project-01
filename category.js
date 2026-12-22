@@ -40,16 +40,16 @@ var CATEGORY_CONFIG = {
     galleryOnly: true,
     subcats: [
       { name: 'All',         img: 'assets/images/categories/jew.jpeg' },
-      { name: 'Necklaces',   img: '' },
-      { name: 'Earrings',    img: '' },
-      { name: 'Bracelets',   img: '' },
-      { name: 'Rings',       img: '' },
-      { name: 'Bangles',     img: '' },
-      { name: 'Anklets',     img: '' },
-      { name: 'Watches',     img: '' },
-      { name: 'Jewel Belts', img: '' },
-      { name: 'Nose Pins',   img: '' },
-      { name: 'Ear Pins',    img: '' }
+      { name: 'Necklaces',   img: 'assets/images/subcategories/neck.jpeg' },
+      { name: 'Earrings',    img: 'assets/images/subcategories/ear.jpeg' },
+      { name: 'Bracelets',   img: 'assets/images/subcategories/brace.jpeg' },
+      { name: 'Rings',       img: 'assets/images/subcategories/rings.jpeg' },
+      { name: 'Bangles',     img: 'assets/images/subcategories/bangles.jpeg' },
+      { name: 'Anklets',     img: 'assets/images/subcategories/anklets.jpeg' },
+      { name: 'Watches',     img: 'assets/images/subcategories/watches.jpeg' },
+      { name: 'Jewel Belts', img: 'assets/images/subcategories/jewel belts.jpeg' },
+      { name: 'Nose Pins',   img: 'assets/images/subcategories/nose pins.jpeg' },
+      { name: 'Ear Pins',    img: 'assets/images/subcategories/ear pins.jpeg' }
     ]
   },
   'bridal-purses': {
@@ -58,10 +58,10 @@ var CATEGORY_CONFIG = {
     galleryOnly: true,
     subcats: [
       { name: 'All',           img: 'assets/images/categories/bri.jpeg' },
-      { name: 'Clutches',      img: '' },
-      { name: 'Pouches',       img: '' },
-      { name: 'Mobile Covers', img: '' },
-      { name: 'Potlis',        img: '' }
+      { name: 'Clutches',      img: 'assets/images/subcategories/clutches.jpeg' },
+      { name: 'Pouches',       img: 'assets/images/subcategories/pouches.jpeg' },
+      { name: 'Mobile Covers', img: 'assets/images/subcategories/mob.jpeg' },
+      { name: 'Potlis',        img: 'assets/images/subcategories/potils.jpeg' }
     ]
   },
   'hand-bags': {
@@ -154,11 +154,11 @@ var CATEGORY_CONFIG = {
     galleryOnly: true,
     subcats: [
       { name: 'All',            img: 'assets/images/categories/pak.jpeg' },
-      { name: 'Shalwar Kameez', img: '' },
-      { name: 'Lawn',           img: '' },
-      { name: 'Cotton Suits',   img: '' },
-      { name: 'Kurtis',         img: '' },
-      { name: 'Bottoms',        img: '' }
+      { name: 'Shalwar Kameez', img: 'assets/images/subcategories/kameez.jpeg' },
+      { name: 'Lawn',           img: 'assets/images/subcategories/lawn.jpeg' },
+      { name: 'Cotton Suits',   img: 'assets/images/subcategories/cotton suits.jpeg' },
+      { name: 'Kurtis',         img: 'assets/images/subcategories/kurtis.jpeg' },
+      { name: 'Bottoms',        img: 'assets/images/subcategories/bottoms.jpeg' }
     ]
   },
   'stoll-and-shawls': {
