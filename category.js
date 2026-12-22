@@ -39,7 +39,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Jewellery'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',         img: '' },
+      { name: 'All',         img: 'assets/images/categories/jew.jpeg' },
       { name: 'Necklaces',   img: '' },
       { name: 'Earrings',    img: '' },
       { name: 'Bracelets',   img: '' },
@@ -57,7 +57,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Bridal Purses'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',           img: '' },
+      { name: 'All',           img: 'assets/images/categories/bri.jpeg' },
       { name: 'Clutches',      img: '' },
       { name: 'Pouches',       img: '' },
       { name: 'Mobile Covers', img: '' },
@@ -69,7 +69,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Hand Bags'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',            img: '' },
+      { name: 'All',            img: 'assets/images/categories/hand.jpeg' },
       { name: 'Sling Bags',     img: '' },
       { name: 'Hobo Bags',      img: '' },
       { name: 'Crossbody Bags', img: '' },
@@ -87,7 +87,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Chickenkari'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',               img: '' },
+      { name: 'All',               img: 'assets/images/categories/chik.jpeg' },
       { name: 'Kurtas',            img: '' },
       { name: 'Kurta Sets',        img: '' },
       { name: 'Short Kurtas',      img: '' },
@@ -115,7 +115,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Sarees'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',        img: '' },
+      { name: 'All',        img: 'assets/images/categories/saree.jpeg' },
       { name: 'Chiffon',    img: '' },
       { name: 'Cotton',     img: '' },
       { name: 'Georgette',  img: '' },
@@ -153,7 +153,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Pakistani Dresses'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',            img: '' },
+      { name: 'All',            img: 'assets/images/categories/pak.jpeg' },
       { name: 'Shalwar Kameez', img: '' },
       { name: 'Lawn',           img: '' },
       { name: 'Cotton Suits',   img: '' },
@@ -166,7 +166,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Stoll and Shawls'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',      img: '' },
+      { name: 'All',      img: 'assets/images/categories/stoles.jpeg' },
       { name: 'Scarves',  img: '' },
       { name: 'Dupattas', img: '' },
       { name: 'Shawls',   img: '' }
@@ -177,7 +177,7 @@ var CATEGORY_CONFIG = {
     breadcrumb: ['Home', 'Sleepwear'],
     galleryOnly: true,
     subcats: [
-      { name: 'All',                img: '' },
+      { name: 'All',                img: 'assets/images/categories/sleep.jpeg' },
       { name: 'Pyjamas',            img: '' },
       { name: 'Sleep Sets',         img: '' },
       { name: 'Night Dresses',      img: '' },
@@ -197,42 +197,7 @@ var CATEGORY_CONFIG = {
     emptySection: true,
     subcats: []
   },
-  rugs: {
-    title: 'RUGS & FLOOR COVERINGS',
-    breadcrumb: ['Home', 'Rugs'],
-    subcats: [
-      { name: 'All',          img: 'assets/images/rugs.webp' },
-      { name: 'Area Rugs',    img: 'assets/images/rugs.webp' },
-      { name: 'Runner Rugs',  img: 'assets/images/rugs.webp' },
-      { name: 'Round Rugs',   img: 'assets/images/rugs.webp' },
-      { name: 'Outdoor Rugs', img: 'assets/images/rugs.webp' }
-    ]
-  },
-  skirts: {
-    title: "WOMEN'S SKIRTS",
-    breadcrumb: ['Women', 'Skirts'],
-    subcats: [
-      { name: 'All',          img: 'assets/images/skirts.avif' },
-      { name: 'Mini Skirts',  img: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Midi Skirts',  img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Maxi Skirts',  img: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Wrap Skirts',  img: 'https://images.unsplash.com/photo-1523380744952-b8a4e50bacc3?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Pleated',      img: 'https://images.unsplash.com/photo-1485968579580-b6d065642315?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Denim Skirts', img: 'https://images.unsplash.com/photo-1475259003090-0f5d1fa64869?w=200&auto=format&fit=crop&q=75&crop=top' }
-    ]
-  },
-  men: {
-    title: "MEN'S CLOTHING",
-    breadcrumb: ['Men', "Men's"],
-    subcats: [
-      { name: 'All',         img: 'assets/images/men.avif' },
-      { name: 'Sweaters',    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'T-Shirts',    img: 'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Pants',       img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Outerwear',   img: 'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=200&auto=format&fit=crop&q=75&crop=top' },
-      { name: 'Accessories', img: 'assets/images/cashmere.avif' }
-    ]
-  }
+
 };
 
 /* ----------------------------------------------------------
