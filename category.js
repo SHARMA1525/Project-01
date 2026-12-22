@@ -116,24 +116,69 @@ var CATEGORY_CONFIG = {
     galleryOnly: true,
     subcats: [
       { name: 'All',        img: 'assets/images/categories/saree.jpeg' },
-      { name: 'Chiffon',    img: '' },
-      { name: 'Cotton',     img: '' },
-      { name: 'Georgette',  img: '' },
-      { name: 'Organza',    img: '' },
-      { name: 'Linen',      img: '' },
-      { name: 'Mul Cotton', img: '' },
-      { name: 'Banarasi',   img: '' },
-      { name: 'Chanderi',   img: '' },
-      { name: 'Maheshwari', img: '' },
-      { name: 'Paithani',   img: '' },
-      { name: 'Patola',     img: '' },
-      { name: 'Bandhani',   img: '' },
-      { name: 'Kantha',     img: '' },
-      { name: 'Jamdani',    img: '' },
-      { name: 'Tant',       img: '' },
-      { name: 'Sambalpuri', img: '' },
-      { name: 'Bomkai',     img: '' },
-      { name: 'Ikat',       img: '' }
+      { name: 'Chiffon',    img: 'assets/images/categories/chiffron-1.png', images: [
+          'assets/images/categories/chiffron-1.png',
+          'assets/images/categories/chiffron-2.png',
+          'assets/images/categories/chiffron-3.png',
+          'assets/images/categories/chiffron-4.png',
+          'assets/images/categories/chiffron-5.png',
+          'assets/images/categories/chiffron-6.png',
+          'assets/images/categories/chiffron-7.png',
+          'assets/images/categories/chiffron-8.png'
+        ] },
+      { name: 'Cotton',     img: 'assets/images/categories/cotton-1.png', images: [
+          'assets/images/categories/cotton-1.png',
+          'assets/images/categories/cotton-2.png',
+          'assets/images/categories/cotton-3.png',
+          'assets/images/categories/cotton-4.png',
+          'assets/images/categories/cotton-5.png',
+          'assets/images/categories/cotton-6.png',
+          'assets/images/categories/cotton-7.png',
+          'assets/images/categories/cotton-8.png'
+        ] },
+      { name: 'Georgette',  img: 'assets/images/categories/georgette-1.png', images: [
+          'assets/images/categories/georgette-1.png',
+          'assets/images/categories/georgette-2.png',
+          'assets/images/categories/georgette-3.png',
+          'assets/images/categories/georgette-4.png',
+          'assets/images/categories/georgette-5.png',
+          'assets/images/categories/georgette-6.png',
+          'assets/images/categories/georgette-7.png',
+          'assets/images/categories/georgette-8.png'
+        ] },
+      { name: 'Organza',    img: 'assets/images/categories/organza-1.png', images: [
+          'assets/images/categories/organza-1.png',
+          'assets/images/categories/organza-2.png',
+          'assets/images/categories/organza-3.png',
+          'assets/images/categories/organza-4.png',
+          'assets/images/categories/organza-5.png',
+          'assets/images/categories/organza-6.png',
+          'assets/images/categories/organza-7.png',
+          'assets/images/categories/organza-8.png'
+        ] },
+      { name: 'Linen',      img: 'assets/images/categories/linen-1.png', images: [
+          'assets/images/categories/linen-1.png',
+          'assets/images/categories/linen-2.png',
+          'assets/images/categories/linen-3.png',
+          'assets/images/categories/linen-4.png',
+          'assets/images/categories/linen-5.png',
+          'assets/images/categories/linen-6.png',
+          'assets/images/categories/linen-7.png',
+          'assets/images/categories/linen-8.png'
+        ] },
+      { name: 'Mul Cotton', img: 'assets/images/categories/mul-cotton-1.png', images: ['assets/images/categories/mul-cotton-1.png'] },
+      { name: 'Banarasi', img: 'assets/images/categories/banarasi-1.png', images: ['assets/images/categories/banarasi-1.png'] },
+      { name: 'Chanderi', img: 'assets/images/categories/chanderi-1.png', images: ['assets/images/categories/chanderi-1.png'] },
+      { name: 'Maheshwari', img: 'assets/images/categories/maheshwari-1.png', images: ['assets/images/categories/maheshwari-1.png'] },
+      { name: 'Paithani', img: 'assets/images/categories/paithani-1.png', images: ['assets/images/categories/paithani-1.png'] },
+      { name: 'Patola', img: 'assets/images/categories/patola-1.png', images: ['assets/images/categories/patola-1.png'] },
+      { name: 'Bandhani', img: 'assets/images/categories/bandhani-1.png', images: ['assets/images/categories/bandhani-1.png'] },
+      { name: 'Kantha', img: 'assets/images/categories/kantha-1.png', images: ['assets/images/categories/kantha-1.png'] },
+      { name: 'Jamdani', img: 'assets/images/categories/jamdani-1.png', images: ['assets/images/categories/jamdani-1.png'] },
+      { name: 'Tant', img: 'assets/images/categories/tant-1.png', images: ['assets/images/categories/tant-1.png'] },
+      { name: 'Sambalpuri', img: 'assets/images/categories/sambalpuri-1.png', images: ['assets/images/categories/sambalpuri-1.png'] },
+      { name: 'Bomkai', img: 'assets/images/categories/bomkai-1.png', images: ['assets/images/categories/bomkai-1.png'] },
+      { name: 'Ikat', img: 'assets/images/categories/ikat-1.png', images: ['assets/images/categories/ikat-1.png'] }
     ]
   },
   blouses: {
@@ -306,12 +351,25 @@ function getGalleryItemsForState() {
   var subcats = config.subcats.filter(function(s) { return s.name !== 'All'; });
   if (state.subcategory && state.subcategory !== 'All') {
     var matched = subcats.filter(function(s) { return s.name === state.subcategory; });
-    return matched.map(function(s) {
-      return { name: s.name, img: s.img || '' };
-    });
+    return matched.reduce(function(items, s) {
+      // Show every photo when a subcategory lists several, else its single image
+      (s.images || [s.img || '']).forEach(function(src, i) {
+        var item = { name: s.name, img: src };
+        // Photos with a catalogue entry in product-data.js open its product page
+        var product = s.images && typeof PRODUCT_DETAIL_DATA !== 'undefined'
+          && PRODUCT_DETAIL_DATA.getById('sar-' + slugifySubcat(s.name) + '-' + (i + 1));
+        if (product) {
+          item = { name: product.name, img: src, price: product.price,
+                   href: 'product.html?id=' + encodeURIComponent(product.id) };
+        }
+        items.push(item);
+      });
+      return items;
+    }, []);
   }
   return subcats.map(function(s) {
-    return { name: s.name, img: s.img || '' };
+    // A subcategory with several photos links through to its own listing
+    return { name: s.name, img: s.img || '', href: s.images ? buildCategoryUrl(state.category, s.name) : '' };
   });
 }
 
@@ -509,12 +567,15 @@ function renderProducts() {
     var items = getGalleryItemsForState();
     grid.innerHTML = items.map(function(item) {
       return '<article class="cat-product-card cat-gallery-card">'
+        + (item.href ? '<a href="' + item.href + '" style="display:block;color:inherit;text-decoration:none;">' : '')
         + '<div class="cat-product-img">'
         + '<img src="' + (item.img || '') + '" alt="' + item.name + '">'
         + '</div>'
         + '<div class="cat-product-info">'
         + '<span class="cat-product-name">' + item.name + '</span>'
+        + (item.price ? '<span class="cat-product-price">' + item.price + '</span>' : '')
         + '</div>'
+        + (item.href ? '</a>' : '')
         + '</article>';
     }).join('');
     return;
