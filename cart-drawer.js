@@ -32,12 +32,12 @@ var QuinceCartDrawer = (function () {
             '<label class="cart-gift-message"><input type="checkbox"> Email a gift message ' + INFO_SVG + '</label>' +
             '<div class="cart-drawer-tabs">' +
               '<button class="cart-tab-btn is-active" data-tab="recommended">Recommended</button>' +
-              '<button class="cart-tab-btn" data-tab="under30">Under $30 Picks</button>' +
+              '<button class="cart-tab-btn" data-tab="under30">Under ₹3,000 Picks</button>' +
             '</div>' +
             '<div class="cart-drawer-recs" id="cartDrawerRecs"></div>' +
           '</div>' +
           '<div class="cart-drawer-footer">' +
-            '<div class="cart-drawer-row"><span>Subtotal</span><span id="cartDrawerSubtotal">$0.00</span></div>' +
+            '<div class="cart-drawer-row"><span>Subtotal</span><span id="cartDrawerSubtotal">₹0</span></div>' +
             '<div class="cart-drawer-row"><span>Shipping</span><span class="cart-free">Free</span></div>' +
             '<button class="cart-checkout-btn" id="cartDrawerCheckoutBtn">Continue to Checkout</button>' +
           '</div>' +
@@ -117,7 +117,7 @@ var QuinceCartDrawer = (function () {
 
     var list;
     if (activeTab === 'under30') {
-      list = all.filter(function (p) { return QuinceCart.parsePrice(p.price) < 30; });
+      list = all.filter(function (p) { return QuinceCart.parsePrice(p.price) < 3000; });
     } else {
       list = all;
     }

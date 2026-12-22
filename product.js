@@ -488,7 +488,7 @@
       if (text1El) text1El.textContent = 'Once shipped, orders are delivered in 2-3 weeks with our free white glove service.';
       if (text2El) text2El.textContent = 'Returns accepted within 30 days. Items must be in new, unused condition. A 15% restocking fee applies to returns and to cancellations made more than 24 hours after ordering.';
     } else {
-      if (text1El) text1El.textContent = 'Free standard shipping on all orders over $75. Estimated delivery in 3–5 business days.';
+      if (text1El) text1El.textContent = 'Free standard shipping on all orders over ₹7,000. Estimated delivery in 3–5 business days.';
       if (text2El) text2El.textContent = 'Free returns accepted within 365 days. Items must be in new, unwashed condition with original tags attached.';
     }
   }
@@ -549,7 +549,7 @@
     if (instEl) {
       instEl.innerHTML = product.installment
         ? product.installment.replace(/Klarna/g, '<strong>Klarna</strong>')
-        : 'From $67/month, or 4 payments at 0% interest with <strong>Klarna</strong>';
+        : 'From ₹6,359/month, or 4 payments at 0% interest with <strong>Klarna</strong>';
     }
 
     // Description

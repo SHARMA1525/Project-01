@@ -9,7 +9,7 @@
 
 var QuinceCart = (function () {
 
-  var STORAGE_KEY = 'quince_cart_items';
+  var STORAGE_KEY = 'quince_cart_items_inr'; // new key so old dollar carts are not reused
 
   function readRaw() {
     try {
@@ -31,7 +31,7 @@ var QuinceCart = (function () {
   }
 
   function formatPrice(num) {
-    return '$' + num.toFixed(2);
+    return '₹' + Math.round(num).toLocaleString('en-IN');
   }
 
   function lineKey(id, variant) {

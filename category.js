@@ -925,11 +925,11 @@ if (document.readyState === 'loading') {
   var SIZE_OPTIONS = ['Extra Small (XS)', 'Small (S)', 'Medium (M)', 'Large (L)', 'Extra Large (XL)', 'XXL'];
 
   var PRICE_OPTIONS = [
-    { value: 'under-50',   label: 'Under $50' },
-    { value: '50-100',     label: '$50 \u2013 $100' },
-    { value: '100-150',    label: '$100 \u2013 $150' },
-    { value: '150-200',    label: '$150 \u2013 $200' },
-    { value: 'over-200',   label: '$200+' }
+    { value: 'under-50',   label: 'Under ₹5,000' },
+    { value: '50-100',     label: '₹5,000 \u2013 ₹10,000' },
+    { value: '100-150',    label: '₹10,000 \u2013 ₹15,000' },
+    { value: '150-200',    label: '₹15,000 \u2013 ₹20,000' },
+    { value: 'over-200',   label: '₹20,000+' }
   ];
 
   var AVAIL_OPTIONS = ['In Stock','Out of Stock'];
@@ -1361,11 +1361,11 @@ if (document.readyState === 'loading') {
     if (dp) {
       filtered = filtered.filter(function(p) {
         var val = parseFloat(p.price.replace(/[^0-9.]/g, ''));
-        if (dp === 'under-50')  return val < 50;
-        if (dp === '50-100')    return val >= 50  && val <= 100;
-        if (dp === '100-150')   return val > 100  && val <= 150;
-        if (dp === '150-200')   return val > 150  && val <= 200;
-        if (dp === 'over-200')  return val > 200;
+        if (dp === 'under-50')  return val < 5000;
+        if (dp === '50-100')    return val >= 5000  && val <= 10000;
+        if (dp === '100-150')   return val > 10000  && val <= 15000;
+        if (dp === '150-200')   return val > 15000  && val <= 20000;
+        if (dp === 'over-200')  return val > 20000;
         return true;
       });
     }
